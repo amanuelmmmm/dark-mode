@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Dark Mode Toggle with Sound</title>
+    <style>
+      :root {
+        --bg-color: #ffffff;
+        --text-color: #000000;
+        --card-bg: #f4f4f4;
+        --primary: #4caf50;
+      }
+
+      .dark-mode {
+        --bg-color: #121212;
+        --text-color: #e0e0e0;
+        --card-bg: #1e1e1e;
+        --primary: #bb86fc;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        transition: all 0.4s ease;
+      }
+
+      header {
+        padding: 20px;
+        text-align: center;
+        background-color: var(--card-bg);
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        transition: background-color 0.4s ease;
+      }
+
+      .container {
+        max-width: 800px;
+        margin: 30px auto;
+        padding: 20px;
+        background-color: var(--card-bg);
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transition: background-color 0.4s ease;
+      }
+
+      .toggle-container {
+        display: flex;
+        justify-content: center;
+        margin: 20px;
+      }
+
+      .toggle-switch {
+        position: relative;
+        display: inline-block;
+        width: 60px;
+        height: 34px;
+      }
+
+      .toggle-switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        transition: 0.4s;
+        border-radius: 34px;
+      }
+
+      .slider:before {
+        position: absolute;
+        content: "";
+        height: 26px;
+        width: 26px;
+        left: 4px;
+        bottom: 4px;
+        background-color: white;
+        transition: 0.4s;
+        border-radius: 50%;
+      }
+
+      input:checked + .slider {
+        background-color: var(--primary);
+      }
+
+      input:checked + .slider:before {
+        transform: translateX(26px);
+      }
+
+      .mode-text {
+        text-align: center;
+        margin-top: 10px;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Dark Mode Toggle Website</h1>
+    </header>
+
+    <div class="toggle-container">
+      <label class="toggle-switch">
+        <input type="checkbox" id="darkModeToggle" />
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="mode-text" id="modeText">Light Mode</div>
+
+    <div class="container">
+      <h2>Welcome!</h2>
+      <p>
+        This is a sample website demonstrating a dark mode toggle effect. Click
+        the switch above to toggle between light and dark theme with sound
+        effect!
+      </p>
+    </div>
+
+    <script>
+      const toggle = document.getElementById("darkModeToggle");
+      const body = document.body;
+      const modeText = document.getElementById("modeText");
+
+      // Create click sound programmatically
+      const clickSound = new Audio(
+        "https://www.soundjay.com/button/sounds/button-16.mp3"
+      );
+      clickSound.preload = "auto";
+
+      // Load saved theme from localStorage
+      if (localStorage.getItem("theme") === "dark") {
+        toggle.checked = true;
+        body.classList.add("dark-mode");
+        modeText.textContent = "Dark Mode";
+      }
+
+      toggle.addEventListener("change", () => {
+        // Play sound (handle promise for browser autoplay policies)
+        clickSound.currentTime = 0;
+        clickSound.play().catch((e) => console.log("Audio play blocked:", e));
+
+        if (toggle.checked) {
+          body.classList.add("dark-mode");
+          modeText.textContent = "Dark Mode";
+          localStorage.setItem("theme", "dark");
+        } else {
+          body.classList.remove("dark-mode");
+          modeText.textContent = "Light Mode";
+          localStorage.setItem("theme", "light");
+        }
+      });
+    </script>
+  </body>
+</html>
